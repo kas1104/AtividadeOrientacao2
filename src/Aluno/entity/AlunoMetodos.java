@@ -68,11 +68,29 @@ public class AlunoMetodos {
     public void mediaAluno(Aluno alunoListas) {
 
         //Estrutura de repetição incompleta, que possui o objetivo de realizar o calulo das notas dos alunos e retorna a media
-        for (int x = 0; x < alunoListas.getListaNomeAluno().length; x++) {
-            for (int y = 0; y < 4; y++) {
-                Double media = (alunoListas.getListaNota()[0] + alunoListas.getListaNota()[1] + alunoListas.getListaNota()[2] + alunoListas.getListaNota()[3]) / 4;
-                alunoListas.setMedia(media);
+        for(int x = 0; x < alunoListas.getListaNomeAluno().length; x++) {
+            double soma = 0;
+
+            //Posição inicial das notas de cada aluno atual, por exemplo: kallebe está na posição 0 então a variavel inicio
+            //Irá calcular a posição do aluno vezes a posição das notas correspondentes do aluno
+            //No exemplo Kallebe ele está na posição 0 e suas 4 notas estão armazenas da posição 0 a 3
+            //E para calcular as outras notas dos alunos separadamente é necessario que a variavel inicio
+            //Pegue o valor da posição do aluno e multiplique por numero de notas o kallebe é 0
+            // E nas listaNota suas notas estão nas posições 0 a 3, ja a joana está na posição 1 e suas notas de 4 a 7 e assim para cada aluno
+            int inicio = x * 4;
+
+            //Está fazendo o calculo somente das posições das notas correspondentes ao aluno aluno posição 0 -> 0 a 3, aluno posição 1 -> 4 a 7
+            for(int y = 0; y < 4; y++){
+                //Variavel soma ira receber os valores das notas pela sua posição e ira somar todas as posições e receber a variavel soma
+                soma = soma + alunoListas.getListaNota()[inicio + y];
+
             }
+            //variavel que irá receber a variavel soma pela posição de cada aluno e irá realizar o calculo da media
+            double media = soma / 4;
+
+            //E apos irá setar o valor da media por cada posição
+            alunoListas.setMedia(media);
+
         }
     }
 
@@ -82,7 +100,7 @@ public class AlunoMetodos {
         //Estrutura de repetição que repete a mensagem com a matricula, nome e media do aluno
         for (int x = 0; x < alunoListas.getListaNomeAluno().length; x++) {
             for (int y = 0; y < 1; y++) {
-                System.out.println("O nome dos aluno: " + alunoListas.getListaNomeAluno()[x] + ", que possui a Matricula: " + alunoListas.getListaMatriculaAluno()[x] + " e a media desse aluno é: " + alunoListas.getMedia());
+                System.out.println("O nome dos aluno: " + alunoListas.getListaNomeAluno()[x] + ", que possui a Matricula: " + alunoListas.getListaMatriculaAluno()[x] + ", e sua media final é: " + alunoListas.getMedia());
 
             }
         }
